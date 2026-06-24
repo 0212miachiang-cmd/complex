@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>指尖上的藝境：美甲師養成專題</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Playfair+Display:italic,wght@1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-light: #fff0f3;
+            --pink-main: #ffb7c5;
+            --gold: #d4af37;
+            --glitter: linear-gradient(45deg, #ffdee9 0%, #b5fffc 100%);
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Serif TC', serif;
+            background-color: var(--pink-light);
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* 閃亮背景特效 */
+        .sparkle-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 99;
+            background-image: radial-gradient(circle, white 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: sparkle 5s infinite linear;
+            opacity: 0.3;
+        }
+
+        @keyframes sparkle {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50px); }
+        }
+
+        /* 第一屏 Hero Section */
+        .hero {
+            height: 100vh;
+            background: var(--glitter);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            color: #4a4a4a;
+            margin: 0;
+            letter-spacing: 10px;
+            text-shadow: 2px 2px 5px rgba(255,255,255,0.8);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-top: 20px;
+        }
+
+        /* 內容區段 */
+        .content-section {
+            padding: 100px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(255,255,255,0.3);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 50px;
+        }
+
+        /* 遊戲區域 */
+        .game-container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            margin: 50px 0;
+            border: 2px solid var(--pink-main);
+        }
+
+        .game-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--pink-main);
+            margin-bottom: 20px;
+        }
+
+        /* 小遊戲 1: 調色盤 */
+        .color-box {
+            width: 150px;
+            height: 150px;
+            margin: 20px auto;
+            border-radius: 50% 50% 20% 20%;
+            border: 5px solid #fff;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        .color-btns {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            background: var(--pink-main);
+            color: white;
+            transition: 0.3s;
+        }
+
+        .btn:hover { transform: scale(1.1); background: var(--gold); }
+
+        /* 小遊戲 2: 修甲挑戰 */
+        #filing-area {
+            width: 100%;
+            height: 200px;
+            background: #fdf2f4;
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            cursor: crosshair;
+        }
+
+        .dust {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ddd;
+            border-radius: 50%;
+        }
+
+        .nail-target {
+            width: 60px;
+            height: 80px;
+            background: #ffcbd1;
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 30px 30px 0 0;
+            transition: 0.1s;
+        }
+
+        footer {
+            text-align: center;
+            padding: 50px;
+            background: white;
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="sparkle-bg"></div>
+
+<section class="hero">
+    <h1>指尖藝境</h1>
+    <p>—— 美甲師的璀璨與磨練 ——</p>
+    <div style="margin-top: 50px; animate: bounce 2s infinite;">▼ 往下滑動開啟旅程</div>
+</section>
+
+<section class="content-section">
+    <div class="glass-card">
+        <h2>藝術與技術的交界</h2>
+        <p>根據《大學報》報導，美甲不再只是簡單的塗抹，而是結合了色彩學、化學與精細工藝的綜合藝術。美甲師需要經歷數百小時的練習，才能在幾公分的甲面上雕琢出世界。</p>
+    </div>
+
+    <div class="game-container">
+        <div class="game-title">Game 01: Color Master</div>
+        <p>客人想要一款「幻彩人魚粉」，請嘗試調配出來！</p>
+        <div id="target-color-display" style="font-size: 0.8rem; color: #aaa;">目標：淺紫色 (#E0BBE4)</div>
+        <div class="color-box" id="mix-result" style="background-color: #fff;"></div>
+        <div class="color-btns">
+            <button class="btn" onclick="mixColor('red')">加點粉紅</button>
+            <button class="btn" onclick="mixColor('blue')">加點淡藍</button>
+            <button class="btn" onclick="resetColor()">重設</button>
+        </div>
+        <p id="color-msg"></p>
+    </div>
+
+    <div class="glass-card">
+        <h2>被忽略的職業代價</h2>
+        <p>在亮麗的作品背後，美甲師長時間暴露在指甲修剪產生的「粉塵」以及有機溶劑的氣味中。報導指出，若缺乏良好的通風與保護，這些細微物質將對呼吸道造成長期影響。</p>
+    </div>
+
+    <div class="game-container">
+        <div class="game-title">Game 02: Dust Shield</div>
+        <p>模擬修甲：點擊出現的「粉塵」來清除它們，保護呼吸道！</p>
+        <div id="filing-area">
+            <div class="nail-target" id="nail"></div>
+        </div>
+        <p>清除粉塵數：<span id="dust-count">0</span></p>
+        <button class="btn" onclick="startGame2()">開始挑戰</button>
+    </div>
+
+    <div class="glass-card">
+        <h2>結語：璀璨後的職人精神</h2>
+        <p>從學徒到美甲師，這是一場美感的馬拉松。透過專題，我們看見了這份產業在台灣的蓬勃，以及職人們為了那份璀璨所付出的健康與心力。</p>
+    </div>
+</section>
+
+<footer>
+    內容參考：政大《大學報》- 指尖藝境 | 網頁設計：數位工具練習<br>
+    © 2024 Interactive Feature Page
+</footer>
+
+<script>
+    // 小遊戲 1 邏輯
+    let r = 255, g = 255, b = 255;
+    function mixColor(type) {
+        if(type === 'red') { g -= 20; b -= 10; }
+        if(type === 'blue') { r -= 20; g -= 10; }
+        const color = `rgb(${r},${g},${b})`;
+        document.getElementById('mix-result').style.backgroundColor = color;
+        
+        if(r < 230 && b > 200) {
+            document.getElementById('color-msg').innerHTML = "✨ 成功調出人魚色！美感滿分！";
+            document.getElementById('color-msg').style.color = "#d4af37";
+        }
+    }
+    function resetColor() {
+        r = 255; g = 255; b = 255;
+        document.getElementById('mix-result').style.backgroundColor = '#fff';
+        document.getElementById('color-msg').innerHTML = "";
+    }
+
+    // 小遊戲 2 邏輯
+    let dustCount = 0;
+    let gameActive = false;
+    function startGame2() {
+        if(gameActive) return;
+        gameActive = true;
+        dustCount = 0;
+        document.getElementById('dust-count').innerText = dustCount;
+        
+        let timer = setInterval(() => {
+            createDust();
+        }, 600);
+
+        setTimeout(() => {
+            clearInterval(timer);
+            gameActive = false;
+            alert("挑戰結束！你成功擋下了 " + dustCount + " 個粉塵！");
+        }, 10000);
+    }
+
+    function createDust() {
+        const area = document.getElementById('filing-area');
+        const dust = document.createElement('div');
+        dust.className = 'dust';
+        dust.style.left = Math.random() * 90 + '%';
+        dust.style.top = Math.random() * 80 + '%';
+        dust.onclick = function() {
+            dustCount++;
+            document.getElementById('dust-count').innerText = dustCount;
+            this.remove();
+        };
+        area.appendChild(dust);
+        setTimeout(() => dust.remove(), 2000);
+    }
+</script>
+
+</body>
+</html>
